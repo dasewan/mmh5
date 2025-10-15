@@ -1,45 +1,981 @@
+/* 重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #fff;
+    background-color: #1A1D35;
+    overflow-x: hidden;
+}
+
 #root {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 2rem;
-	text-align: center;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
 }
 
-.logo {
-	height: 6em;
-	padding: 1.5em;
-	will-change: filter;
-	transition: filter 300ms;
-}
-.logo:hover {
-	filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-	filter: drop-shadow(0 0 2em #61dafbaa);
-}
-.logo.cloudflare:hover {
-	filter: drop-shadow(0 0 2em #f6821faa);
+/* 导航栏样式 */
+.navbar {
+    background-color: #1A1D35;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
-@keyframes logo-spin {
-	from {
-		transform: rotate(0deg);
-	}
-	to {
-		transform: rotate(360deg);
-	}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	a:nth-of-type(2) .logo {
-		animation: logo-spin infinite 20s linear;
-	}
+.nav-logo h2 {
+    color: #1E88E5;
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
-.card {
-	padding: 2em;
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
 }
 
-.read-the-docs {
-	color: #888;
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #1E88E5;
+    background-color: rgba(30, 136, 229, 0.1);
+}
+
+/* 汉堡菜单 */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* 主要内容区域 */
+main {
+    margin-top: 80px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 首页样式 */
+.hero-section {
+    background: linear-gradient(135deg, #1A1D35 0%, #2A2D55 100%);
+    padding: 6rem 0 4rem;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #1E88E5;
+    font-weight: bold;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.why-choose-section {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.why-choose-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: rgba(30, 136, 229, 0.1);
+    border: 1px solid rgba(30, 136, 229, 0.3);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(30, 136, 229, 0.2);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    color: #1E88E5;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.how-to-apply-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #2A2D55 0%, #1A1D35 100%);
+}
+
+.how-to-apply-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 2rem;
+}
+
+.apply-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.apply-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* 法律文档链接样式 */
+.legal-links-section {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+    border-top: 1px solid rgba(30, 136, 229, 0.3);
+}
+
+.legal-links {
+    text-align: center;
+}
+
+.legal-links h3 {
+    color: #1E88E5;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.legal-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.legal-link-btn {
+    background: rgba(30, 136, 229, 0.1);
+    border: 2px solid rgba(30, 136, 229, 0.3);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.legal-link-btn:hover {
+    background: rgba(30, 136, 229, 0.2);
+    border-color: rgba(30, 136, 229, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 136, 229, 0.3);
+}
+
+/* Product页面样式 */
+.product-hero {
+    background: linear-gradient(135deg, #1A1D35 0%, #2A2D55 100%);
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.product-hero h1 {
+    font-size: 2.8rem;
+    color: #1E88E5;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.product-subtitle {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.security-features {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.security-features h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.security-card {
+    background: rgba(30, 136, 229, 0.1);
+    border: 1px solid rgba(30, 136, 229, 0.3);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.security-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(30, 136, 229, 0.2);
+}
+
+.security-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.security-card h3 {
+    color: #1E88E5;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.security-card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.loan-details {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #2A2D55 0%, #1A1D35 100%);
+}
+
+.loan-details h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.loan-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.loan-info-card {
+    background: rgba(30, 136, 229, 0.15);
+    border: 1px solid rgba(30, 136, 229, 0.4);
+    border-radius: 15px;
+    padding: 2.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.loan-info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(30, 136, 229, 0.3);
+}
+
+.loan-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.loan-info-card h3 {
+    color: #1E88E5;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.loan-amount, .loan-time, .loan-deposit {
+    font-size: 1.8rem;
+    color: #1E88E5;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.loan-info-card p:last-child {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.user-evaluation {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.user-evaluation h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 2rem;
+}
+
+.evaluation-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.evaluation-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.8;
+    background: rgba(30, 136, 229, 0.1);
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 4px solid #1E88E5;
+}
+
+/* FAQ页面样式 */
+.faq-hero {
+    background: linear-gradient(135deg, #1A1D35 0%, #2A2D55 100%);
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.faq-hero h1 {
+    font-size: 2.8rem;
+    color: #1E88E5;
+    margin-bottom: 1rem;
+}
+
+.faq-subtitle {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.faq-content {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: rgba(30, 136, 229, 0.1);
+    border: 1px solid rgba(30, 136, 229, 0.3);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(30, 136, 229, 0.5);
+    box-shadow: 0 5px 15px rgba(30, 136, 229, 0.2);
+}
+
+.faq-question {
+    padding: 1.5rem 2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: rgba(30, 136, 229, 0.1);
+}
+
+.faq-question h3 {
+    color: #1E88E5;
+    font-size: 1.2rem;
+    margin: 0;
+    flex: 1;
+}
+
+.faq-toggle {
+    font-size: 1.5rem;
+    color: #1E88E5;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+    min-width: 30px;
+    text-align: center;
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 0 2rem 1.5rem;
+}
+
+.faq-answer p {
+    color: #ccc;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* About Us页面样式 */
+.about-hero {
+    background: linear-gradient(135deg, #1A1D35 0%, #2A2D55 100%);
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-size: 2.8rem;
+    color: #1E88E5;
+    margin-bottom: 1rem;
+}
+
+.about-subtitle {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.company-intro {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.company-intro h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.intro-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.intro-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.intro-content strong {
+    color: #1E88E5;
+    font-weight: bold;
+}
+
+.service-features {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #2A2D55 0%, #1A1D35 100%);
+}
+
+.service-features h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.company-info {
+    padding: 4rem 0;
+    background-color: #1A1D35;
+}
+
+.company-info h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 3rem;
+}
+
+.company-details {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.company-details p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.call-to-action {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #1A1D35 0%, #2A2D55 100%);
+    text-align: center;
+}
+
+.call-to-action h2 {
+    font-size: 2.5rem;
+    color: #1E88E5;
+    margin-bottom: 1.5rem;
+}
+
+.call-to-action p {
+    font-size: 1.3rem;
+    color: #ccc;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-button {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cta-button.primary {
+    background-color: #1E88E5;
+    color: #fff;
+}
+
+.cta-button.primary:hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 136, 229, 0.4);
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    color: #1E88E5;
+    border: 2px solid #1E88E5;
+}
+
+.cta-button.secondary:hover {
+    background-color: #1E88E5;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 136, 229, 0.4);
+}
+
+/* 法律文档样式 */
+.agreement-container,
+.privacy-container,
+.terms-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #1A1D35;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.agreement-header,
+.privacy-header,
+.terms-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+    border-bottom: 2px solid #1E88E5;
+}
+
+.agreement-header h1,
+.privacy-header h1,
+.terms-header h1 {
+    color: #1E88E5;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.agreement-header p,
+.privacy-header p,
+.terms-header p {
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.parties-section,
+.privacy-content,
+.terms-content {
+    background-color: rgba(30, 136, 229, 0.1);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.parties-section h2,
+.privacy-content h2,
+.terms-content h2 {
+    color: #1E88E5;
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem 0;
+    border-left: 4px solid #1E88E5;
+    padding-left: 1rem;
+}
+
+.terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.term-item {
+    background: rgba(30, 136, 229, 0.1);
+    border: 1px solid rgba(30, 136, 229, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.term-item h3 {
+    color: #1E88E5;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.term-item p {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+.conditions-section {
+    background-color: rgba(30, 136, 229, 0.1);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.conditions-section h2 {
+    color: #1E88E5;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #1E88E5;
+    padding-left: 1rem;
+}
+
+.conditions-section ol {
+    color: #ccc;
+    padding-left: 2rem;
+}
+
+.conditions-section li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.signature-section {
+    background-color: rgba(30, 136, 229, 0.1);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.signature-section h2 {
+    color: #1E88E5;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #1E88E5;
+    padding-left: 1rem;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.signature-item {
+    text-align: center;
+}
+
+.signature-item p {
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+.signature-line {
+    height: 2px;
+    background-color: #1E88E5;
+    margin: 1rem 0;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #1A1D35;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 2rem 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 1rem 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .why-choose-section h2,
+    .how-to-apply-section h2 {
+        font-size: 2rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+    
+    .feature-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .apply-content p {
+        font-size: 1rem;
+    }
+    
+    .product-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .product-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .security-features h2,
+    .loan-details h2,
+    .user-evaluation h2 {
+        font-size: 2rem;
+    }
+    
+    .security-grid,
+    .loan-info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .security-card,
+    .loan-info-card {
+        padding: 1.5rem;
+    }
+    
+    .loan-amount, .loan-time, .loan-deposit {
+        font-size: 1.5rem;
+    }
+    
+    .evaluation-content p {
+        font-size: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .faq-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .faq-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .faq-question {
+        padding: 1rem 1.5rem;
+    }
+    
+    .faq-question h3 {
+        font-size: 1rem;
+    }
+    
+    .faq-item.active .faq-answer {
+        padding: 0 1.5rem 1rem;
+    }
+    
+    .about-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .company-intro h2,
+    .service-features h2,
+    .company-info h2,
+    .call-to-action h2 {
+        font-size: 2rem;
+    }
+    
+    .intro-content p,
+    .company-details p {
+        font-size: 1rem;
+    }
+    
+    .call-to-action p {
+        font-size: 1.1rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-button {
+        width: 200px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .legal-links h3 {
+        font-size: 1.5rem;
+    }
+    
+    .legal-links-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .legal-link-btn {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page.active {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* 优化加载性能 */
+.navbar, .container {
+    will-change: transform;
+}
+
+/* 最小化CSS */
+.nav-container, .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
 }

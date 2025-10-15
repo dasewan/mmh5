@@ -1,64 +1,44 @@
 // src/App.tsx
 
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import cloudflareLogo from "./assets/Cloudflare_Logo.svg";
-import honoLogo from "./assets/hono.svg";
+import Navigation from "./components/Navigation";
+import Home from "./components/Home";
+import Product from "./components/Product";
+import FAQ from "./components/FAQ";
+import About from "./components/About";
+import { LoanAgreement, PrivacyPolicy, TermsOfService } from "./components/LegalPages";
 import "./App.css";
 
 function App() {
-	const [count, setCount] = useState(0);
-	const [name, setName] = useState("unknown");
+	const [activePage, setActivePage] = useState("home");
+
+	const renderPage = () => {
+		switch (activePage) {
+			case "home":
+				return <div className="page active"><Home onPageChange={setActivePage} /></div>;
+			case "product":
+				return <div className="page active"><Product /></div>;
+			case "faq":
+				return <div className="page active"><FAQ /></div>;
+			case "about":
+				return <div className="page active"><About /></div>;
+			case "loan-agreement":
+				return <div className="page active"><LoanAgreement /></div>;
+			case "privacy":
+				return <div className="page active"><PrivacyPolicy /></div>;
+			case "terms":
+				return <div className="page active"><TermsOfService /></div>;
+			default:
+				return <div className="page active"><Home /></div>;
+		}
+	};
 
 	return (
 		<>
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img src={reactLogo} className="logo react" alt="React logo" />
-				</a>
-				<a href="https://hono.dev/" target="_blank">
-					<img src={honoLogo} className="logo cloudflare" alt="Hono logo" />
-				</a>
-				<a href="https://workers.cloudflare.com/" target="_blank">
-					<img
-						src={cloudflareLogo}
-						className="logo cloudflare"
-						alt="Cloudflare logo"
-					/>
-				</a>
-			</div>
-			<h1>Vite + React + Hono + Cloudflare</h1>
-			<div className="card">
-				<button
-					onClick={() => setCount((count) => count + 1)}
-					aria-label="increment"
-				>
-					count is {count}
-				</button>
-				<p>
-					Edit <code>src/App.tsx</code> and save to test HMR
-				</p>
-			</div>
-			<div className="card">
-				<button
-					onClick={() => {
-						fetch("/api/")
-							.then((res) => res.json() as Promise<{ name: string }>)
-							.then((data) => setName(data.name));
-					}}
-					aria-label="get name"
-				>
-					Name from API is: {name}
-				</button>
-				<p>
-					Edit <code>worker/index.ts</code> to change the name
-				</p>
-			</div>
-			<p className="read-the-docs">Click on the logos to learn more</p>
+			<Navigation activePage={activePage} onPageChange={setActivePage} />
+			<main>
+				{renderPage()}
+			</main>
 		</>
 	);
 }
