@@ -1,8 +1,13 @@
 import React from 'react';
 
-export const LoanAgreement: React.FC = () => {
+interface LegalPageProps {
+  onPageChange?: (page: string) => void;
+}
+
+export const LoanAgreement: React.FC<LegalPageProps> = () => {
   return (
     <div className="agreement-container">
+
       <div className="agreement-header">
         <h1>Loan Agreement</h1>
         <p>Terms and Conditions for Moimoi cash Loan Services</p>
@@ -63,9 +68,10 @@ export const LoanAgreement: React.FC = () => {
   );
 };
 
-export const PrivacyPolicy: React.FC = () => {
+export const PrivacyPolicy: React.FC<LegalPageProps> = () => {
   return (
     <div className="privacy-container">
+
       <div className="privacy-header">
         <h1>Privacy Policy</h1>
         <p>How we collect, use, and protect your personal information</p>
@@ -112,7 +118,7 @@ export const PrivacyPolicy: React.FC = () => {
   );
 };
 
-export const TermsOfService: React.FC = () => {
+export const TermsOfService: React.FC<LegalPageProps> = () => {
   return (
     <div className="terms-container">
       <div className="terms-header">

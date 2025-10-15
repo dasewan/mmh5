@@ -23,19 +23,22 @@ function App() {
 			case "about":
 				return <div className="page active"><About /></div>;
 			case "loan-agreement":
-				return <div className="page active"><LoanAgreement /></div>;
+				return <div className="page active"><LoanAgreement onPageChange={setActivePage} /></div>;
 			case "privacy":
-				return <div className="page active"><PrivacyPolicy /></div>;
+				return <div className="page active"><PrivacyPolicy onPageChange={setActivePage} /></div>;
 			case "terms":
-				return <div className="page active"><TermsOfService /></div>;
+				return <div className="page active"><TermsOfService onPageChange={setActivePage} /></div>;
 			default:
 				return <div className="page active"><Home /></div>;
 		}
 	};
 
+	// 判断是否为法律文档页面
+	const isLegalPage = ['loan-agreement', 'privacy', 'terms'].includes(activePage);
+
 	return (
 		<>
-			<Navigation activePage={activePage} onPageChange={setActivePage} />
+			{!isLegalPage && <Navigation activePage={activePage} onPageChange={setActivePage} />}
 			<main>
 				{renderPage()}
 			</main>
